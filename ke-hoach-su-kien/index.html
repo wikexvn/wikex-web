@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kế hoạch sự kiện — CSF MASTERY · ONE FAMILY</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#fbfaf6;--panel:#ffffff;--panel2:#f6f3ea;--line:#ebe5d6;--gold:#c99a1e;--gold2:#a87c0c;--green:#1f7a4d;--green2:#155c39;--txt:#1d2420;--mut:#66706a;--ok:#1f9d5c}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{position:relative;padding:68px 0 54px;text-align:center;background:linear-gradient(160deg,#fff7df 0%,#ffffff 45%,#e8f5ee 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,30,.22),transparent 70%)}
+.hero:after{content:"";position:absolute;left:-140px;bottom:-200px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,77,.16),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--green);background:#fff;border:1px solid #cfe6d9;padding:6px 14px;border-radius:999px;margin-bottom:18px;font-weight:700}
+.hero h1{font-size:clamp(32px,6vw,58px);font-weight:800;letter-spacing:1px;color:var(--green2);line-height:1.05}
+.hero h2{font-size:clamp(20px,3.4vw,30px);color:var(--gold);font-weight:800;margin-top:6px}
+.hero .tag{margin-top:12px;font-size:15px;letter-spacing:2px;color:#3e4a43;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:14px;box-shadow:0 4px 14px rgba(80,60,10,.06)}
+.chip b{color:var(--gold2);display:block;font-size:11px;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.count{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.count div{background:var(--green);border-radius:14px;min-width:80px;padding:12px 8px;box-shadow:0 8px 20px rgba(31,122,77,.25)}
+.count span{display:block;font-size:30px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.count small{color:#d4eedf;font-size:12px}
+.goal{max-width:760px;margin:26px auto 0;color:#3e4a43;font-size:15px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 20px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
+nav a:hover,nav a.on{color:#fff;background:var(--green)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:#fff}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-h .n{font-size:13px;color:#fff;background:var(--gold);border-radius:8px;padding:2px 10px;font-weight:800}
+.sec-h h3{font-size:clamp(22px,3.5vw,30px);color:var(--green2)}
+.lead{color:var(--mut);margin-bottom:26px;max-width:760px}
+.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.goals{grid-template-columns:1fr}}
+.gcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(80,60,10,.06)}
+.gcard:nth-child(even){border-top-color:var(--gold)}
+.gcard .gn{font-size:28px;font-weight:800;color:#e2d6b4}
+.gcard h4{color:var(--green2);letter-spacing:1px;margin:2px 0 6px}
+.gcard p{font-size:14px;color:#4a554e}
+.overall{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:22px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(80,60,10,.06)}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#eae4d4 0);display:grid;place-items:center;flex:0 0 auto}
+.ring div{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--green)}
+.overall .t b{font-size:20px}
+.overall .t p{color:var(--mut);font-size:14px}
+.tools{margin-left:auto;display:flex;gap:8px}
+.btn{background:#fff;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.groups{grid-template-columns:1fr}}
+.grp{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(80,60,10,.05)}
+.grp-h{padding:16px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffaf0,#fff)}
+.grp-h .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grp-h h4{font-size:16px}
+.grp-h h4 i{font-style:normal;color:#fff;background:var(--gold);border-radius:6px;padding:1px 7px;margin-right:8px;font-size:13px}
+.grp-h .c{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:6px;background:#efe9da;border-radius:9px;margin-top:10px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3fb27f);transition:width .3s}
+.grp.done .grp-h .c{color:var(--ok)}
+.grp ul{list-style:none;padding:8px 10px 12px}
+.grp li label{display:flex;gap:12px;align-items:flex-start;padding:9px 8px;border-radius:9px;cursor:pointer;font-size:15px}
+.grp li label:hover{background:#f4faf6}
+.grp input{appearance:none;flex:0 0 auto;width:20px;height:20px;margin-top:2px;border:1.5px solid #b9b2a0;border-radius:6px;display:grid;place-items:center;cursor:pointer;background:#fff}
+.grp input:checked{background:var(--green);border-color:var(--green)}
+.grp input:checked:after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.grp input:checked + span{color:#9aa39d;text-decoration:line-through}
+.grp input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.warn{color:var(--green);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(80,60,10,.05)}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.tbl th{background:var(--green);color:#fff;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.tbl tr:nth-child(even) td{background:#fbf9f3}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.tm{color:var(--gold2);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.role{display:inline-block;background:#e8f5ee;color:var(--green2);border:1px solid #cfe6d9;font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.days{grid-template-columns:1fr}}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(80,60,10,.05)}
+.day-h{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.date{background:var(--gold);color:#fff;border-radius:12px;text-align:center;padding:6px 12px;line-height:1.1}
+.date b{font-size:24px;display:block}
+.date small{font-size:10px;font-weight:700}
+.day-h h4{color:var(--green2);letter-spacing:1px}
+.day-h p{color:var(--mut);font-size:13px}
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--green),#cfe6d9)}
+.tl li{position:relative;padding:0 0 16px}
+.tl li:before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--green)}
+.tl li.hl:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,154,30,.2)}
+.tl li.hl h5{color:var(--gold2)}
+.tl .tm{font-size:13px;color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+.tl h5{font-size:15.5px;margin:1px 0}
+.tl p{font-size:14px;color:var(--mut)}
+.sub{margin:30px 0 14px;font-size:18px;color:var(--green2)}
+.org{display:flex;flex-direction:column;align-items:center}
+.org .head{background:var(--green);border-radius:16px;padding:16px 28px;text-align:center;box-shadow:0 8px 20px rgba(31,122,77,.25)}
+.org .head b{color:#fff;letter-spacing:1px}
+.org .head p{font-size:13px;color:#d4eedf}
+.org .stem{width:2px;height:26px;background:var(--gold)}
+.org .rail{width:min(100%,960px);height:2px;background:var(--gold)}
+.teams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%}
+@media(max-width:900px){.teams{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.team{position:relative;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px 12px;text-align:center;margin-top:20px;box-shadow:0 6px 16px rgba(80,60,10,.05)}
+.team:before{content:"";position:absolute;top:-23px;left:50%;width:2px;height:20px;background:var(--gold)}
+.team b{display:block;color:var(--green2);font-size:14px}
+.team p{font-size:13px;color:var(--mut);margin-top:4px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 4px 12px rgba(80,60,10,.04)}
+.dd .d{font-weight:800;color:var(--gold2);font-size:18px}
+.dd p{font-size:14px;color:#3e4a43;margin-top:4px}
+.dd.ev{background:linear-gradient(160deg,#fff3cf,#fffaf0);border-color:var(--gold)}
+.dd.today{outline:2px solid var(--ok);outline-offset:-2px;background:#effaf3}
+.dd.today .d:after{content:" · Hôm nay";font-size:11px;color:var(--ok);font-weight:800}
+.dd.past{opacity:.55}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.kpi td:first-child{font-weight:700;width:30%;color:var(--green2)}
+.kpi input{width:100%;background:#fff;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 10px;font-size:16px}
+.kpi input:focus{outline:2px solid var(--green);border-color:var(--green)}
+.quote{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:20px;padding:34px 30px;text-align:center;box-shadow:0 12px 30px rgba(31,122,77,.25)}
+.quote b{display:block;color:#ffe39a;letter-spacing:3px;font-size:13px;margin-bottom:10px}
+.quote p{font-size:clamp(16px,2.4vw,20px);max-width:820px;margin:0 auto}
+.quote .warn{color:#ffe39a}
+footer{padding:30px 0 40px;text-align:center;color:var(--mut);font-size:13px}
+@media(max-width:600px){.tbl th,.tbl td{padding:10px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}
+@media print{nav,.tools,.count{display:none}section{padding:20px 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">KẾ HOẠCH TỔ CHỨC SỰ KIỆN · WIKEX</span>
+    <h1>CSF MASTERY</h1>
+    <h2>GALA DINNER · ONE FAMILY</h2>
+    <div class="tag">MỘT NHÀ – MỘT HÀNH TRÌNH – MỘT TƯƠNG LAI</div>
+    <div class="chips">
+      <div class="chip"><b>Thời gian</b>10 – 11/12/2026</div>
+      <div class="chip"><b>Địa điểm</b>Đồng Đò – Sóc Sơn – Hà Nội</div>
+      <div class="chip"><b>Thời lượng</b>2 ngày 1 đêm</div>
+      <div class="chip"><b>Đối tượng</b>Nhà giao dịch · Đối tác · Đội PTTT</div>
+    </div>
+    <div class="count" id="count">
+      <div><span id="cd-d">0</span><small>Ngày</small></div>
+      <div><span id="cd-h">0</span><small>Giờ</small></div>
+      <div><span id="cd-m">0</span><small>Phút</small></div>
+      <div><span id="cd-s">0</span><small>Giây</small></div>
+    </div>
+    <p class="goal"><b class="warn">Mục tiêu:</b> kết nối cộng đồng, chia sẻ kinh nghiệm, phát triển thị trường HHPS Wikex và mở rộng cơ hội hợp tác. Công tác tổ chức chia thành <b>3 giai đoạn</b> và <b>10 nhóm công việc</b>, mỗi nhóm có người phụ trách, deadline và kết quả bàn giao.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#muc-tieu">Mục tiêu</a>
+  <a href="#truoc">I. Trước sự kiện</a>
+  <a href="#trong">II. Trong sự kiện</a>
+  <a href="#sau">III. Sau sự kiện</a>
+  <a href="#nhan-su">IV. Nhân sự</a>
+  <a href="#deadline">V. Deadline</a>
+</div></nav>
+
+<section id="muc-tieu"><div class="wrap">
+  <div class="sec-h"><span class="n">VI</span><h3>5 mục tiêu cốt lõi</h3></div>
+  <p class="lead">Mọi hạng mục bên dưới đều quy về 5 mục tiêu này.</p>
+  <div class="goals">
+    <div class="gcard"><div class="gn">01</div><h4>KẾT NỐI</h4><p>Xây dựng cộng đồng Nhà giao dịch đoàn kết và có chiều sâu.</p></div>
+    <div class="gcard"><div class="gn">02</div><h4>SẺ CHIA</h4><p>Lan tỏa kiến thức, kinh nghiệm và tư duy quản trị rủi ro giao dịch.</p></div>
+    <div class="gcard"><div class="gn">03</div><h4>NIỀM TIN</h4><p>Tăng cường sự thấu hiểu, minh bạch và gắn kết giữa các thành viên.</p></div>
+    <div class="gcard"><div class="gn">04</div><h4>HỢP TÁC</h4><p>Tìm kiếm, kết nối các đối tác phát triển thị trường HHPS Wikex phù hợp.</p></div>
+    <div class="gcard"><div class="gn">05</div><h4>PHÁT TRIỂN</h4><p>Xây dựng định hướng hành động và đồng hành lâu dài sau sự kiện.</p></div>
+  </div>
+</div></section>
+
+<section id="truoc"><div class="wrap">
+  <div class="sec-h"><span class="n">I</span><h3>Trước sự kiện</h3></div>
+  <p class="lead">Checklist chuẩn bị gồm 6 nhóm công việc. Bấm vào từng mục để đánh dấu hoàn thành — tiến độ tự cập nhật và được lưu trên trình duyệt của bạn (mỗi người/thiết bị có tiến độ riêng).</p>
+  <div class="overall">
+    <div class="ring" id="ring"><div id="ring-t">0%</div></div>
+    <div class="t"><b id="ov-t">0/49 việc hoàn thành</b><p>Tổng tiến độ chuẩn bị (nhóm 01 – 06)</p></div>
+    <div class="tools"><button class="btn" onclick="window.print()">In / Lưu PDF</button><button class="btn" id="reset">Đặt lại</button></div>
+  </div>
+  <div class="groups" id="pre"></div>
+</div></section>
+
+<section id="trong"><div class="wrap">
+  <div class="sec-h"><span class="n">II</span><h3>Trong sự kiện</h3></div>
+  <p class="lead">Nhóm 07 – vận hành và chăm sóc khách hàng, nhóm 08 – timeline chương trình 2 ngày và kịch bản đêm Gala.</p>
+
+  <h4 class="sub">07 · Vận hành và chăm sóc khách hàng</h4>
+  <table class="tbl">
+    <thead><tr><th>Đầu công việc</th><th>Phụ trách đề xuất</th></tr></thead>
+    <tbody>
+      <tr><td>Đón tiếp khách hàng</td><td><span class="role">Lễ tân</span></td></tr>
+      <tr><td>Check-in, phát bảng tên</td><td><span class="role">Lễ tân</span></td></tr>
+      <tr><td>Hướng dẫn nhận phòng</td><td><span class="role">Hậu cần</span></td></tr>
+      <tr><td>Kết nối, giới thiệu các thành viên</td><td><span class="role">Ban tổ chức</span></td></tr>
+      <tr><td>Điều phối lịch trình</td><td><span class="role">Điều phối viên</span></td></tr>
+      <tr><td>Hỗ trợ khách hàng xuyên suốt</td><td><span class="role">CSKH</span></td></tr>
+      <tr><td>Điều phối ăn uống, nghỉ ngơi</td><td><span class="role">Hậu cần</span></td></tr>
+      <tr><td>Ghi nhận khách hàng có nhu cầu hợp tác</td><td><span class="role">Phát triển thị trường</span></td></tr>
+      <tr><td>Quay phim, chụp ảnh, phỏng vấn</td><td><span class="role">Media</span></td></tr>
+      <tr><td>Xử lý các tình huống phát sinh</td><td><span class="role">Trưởng ban tổ chức</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">08 · Timeline chương trình dự kiến</h4>
+  <div class="days">
+    <div class="day">
+      <div class="day-h"><div class="date"><b>10</b><small>THÁNG 12</small></div><div><h4>NGÀY 01 – KẾT NỐI</h4><p>Thứ Năm, 10/12/2026</p></div></div>
+      <ul class="tl">
+        <li><div class="tm">09:00 – 10:30</div><h5>Tập trung – Di chuyển đến Villa</h5><p>Đón khách, check-in và giao lưu.</p></li>
+        <li><div class="tm">10:30 – 12:00</div><h5>Chào mừng cộng đồng CSF MASTERY</h5><p>Giới thiệu thành viên, kết nối Nhà giao dịch và đối tác.</p></li>
+        <li><div class="tm">12:00 – 14:00</div><h5>Ăn trưa – Nhận phòng – Nghỉ ngơi</h5></li>
+        <li><div class="tm">14:00 – 16:00</div><h5>CSF MASTERY – Business Sharing</h5><p>Chia sẻ kinh nghiệm giao dịch, quản trị rủi ro, định hướng phát triển thị trường HHPS Wikex.</p></li>
+        <li><div class="tm">16:00 – 17:30</div><h5>Team Building – Free Time</h5><p>Thể thao, bida, chèo thuyền nếu điều kiện an toàn cho phép, giao lưu tự do.</p></li>
+        <li><div class="tm">17:30 – 18:30</div><h5>Chuẩn bị Gala Dinner – Check-in – Chụp ảnh</h5></li>
+        <li class="hl"><div class="tm">18:30 – 21:30</div><h5>GALA DINNER – ONE FAMILY</h5><p>Khai mạc, phát biểu, tiệc tối, tri ân, vinh danh, minigame và giao lưu.</p></li>
+        <li><div class="tm">21:30 trở đi</div><h5>Karaoke – Giao lưu tự do</h5></li>
+      </ul>
+    </div>
+    <div class="day">
+      <div class="day-h"><div class="date"><b>11</b><small>THÁNG 12</small></div><div><h4>NGÀY 02 – PHÁT TRIỂN</h4><p>Thứ Sáu, 11/12/2026</p></div></div>
+      <ul class="tl">
+        <li><div class="tm">07:00 – 08:30</div><h5>Ăn sáng – Cà phê – Tận hưởng thiên nhiên</h5></li>
+        <li class="hl"><div class="tm">08:30 – 10:00</div><h5>Business Networking</h5><p>Trao đổi định hướng hợp tác, phát triển đội nhóm và thị trường.</p></li>
+        <li><div class="tm">10:00 – 11:00</div><h5>Hỏi đáp – Chia sẻ – Tổng kết sự kiện</h5></li>
+        <li><div class="tm">11:00 – 12:00</div><h5>Chụp ảnh tập thể – Trả phòng</h5></li>
+        <li><div class="tm">12:00 – 13:30</div><h5>Ăn trưa – Kết thúc hành trình</h5></li>
+      </ul>
+    </div>
+  </div>
+
+  <h4 class="sub">Kịch bản riêng đêm Gala Dinner</h4>
+  <table class="tbl">
+    <thead><tr><th style="width:110px">Thời gian</th><th>Nội dung</th></tr></thead>
+    <tbody>
+      <tr><td class="tm">18:30</td><td>MC chào mừng khách mời</td></tr>
+      <tr><td class="tm">18:35</td><td>Trình chiếu video giới thiệu CSF MASTERY</td></tr>
+      <tr><td class="tm">18:45</td><td>Đại diện ban lãnh đạo phát biểu</td></tr>
+      <tr><td class="tm">19:00</td><td>Khai tiệc – Nâng ly chúc mừng</td></tr>
+      <tr><td class="tm">19:15</td><td>Giao lưu, thưởng thức tiệc tối</td></tr>
+      <tr><td class="tm">19:45</td><td>Chia sẻ câu chuyện của các Nhà giao dịch</td></tr>
+      <tr><td class="tm">20:00</td><td>Vinh danh và tri ân thành viên</td></tr>
+      <tr><td class="tm">20:20</td><td>Minigame – Trao quà</td></tr>
+      <tr><td class="tm">20:45</td><td>Giao lưu văn nghệ</td></tr>
+      <tr><td class="tm">21:15</td><td>Chụp ảnh tập thể</td></tr>
+      <tr><td class="tm">21:30</td><td>Kết thúc Gala – Giao lưu tự do</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="sau"><div class="wrap">
+  <div class="sec-h"><span class="n">III</span><h3>Sau sự kiện</h3></div>
+  <p class="lead">Nhóm 09 – truyền thông và chăm sóc khách hàng, nhóm 10 – tổng kết và đánh giá hiệu quả.</p>
+  <div class="groups" id="post"></div>
+
+  <h4 class="sub">10 · Tổng kết và đánh giá hiệu quả</h4>
+  <table class="tbl kpi">
+    <thead><tr><th>Hạng mục</th><th>Chỉ số cần thống kê</th><th style="width:28%">Kết quả</th></tr></thead>
+    <tbody id="kpi"></tbody>
+  </table>
+</div></section>
+
+<section id="nhan-su"><div class="wrap">
+  <div class="sec-h"><span class="n">IV</span><h3>Phân chia nhân sự Ban tổ chức</h3></div>
+  <p class="lead">1 Trưởng ban chịu trách nhiệm tổng thể, 6 ban chuyên trách bên dưới.</p>
+  <div class="org">
+    <div class="head"><b>TRƯỞNG BAN TỔ CHỨC</b><p>Chịu trách nhiệm tổng thể sự kiện</p></div>
+    <div class="stem"></div>
+    <div class="rail"></div>
+    <div class="teams">
+      <div class="team"><b>BAN NỘI DUNG</b><p>Diễn giả, MC, kịch bản</p></div>
+      <div class="team"><b>BAN KHÁCH MỜI</b><p>Mời khách, CSKH, check-in</p></div>
+      <div class="team"><b>BAN HẬU CẦN</b><p>Villa, ăn uống, di chuyển</p></div>
+      <div class="team"><b>BAN MEDIA</b><p>Thiết kế, quay phim, truyền thông</p></div>
+      <div class="team"><b>BAN TÀI CHÍNH</b><p>Ngân sách, thu chi, quyết toán</p></div>
+      <div class="team"><b>BAN THỊ TRƯỜNG</b><p>Kết nối, hợp tác, follow-up</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="deadline"><div class="wrap">
+  <div class="sec-h"><span class="n">V</span><h3>Deadline triển khai</h3></div>
+  <p class="lead">Còn 7 ngày trước sự kiện — các bộ phận triển khai đồng thời. Ngày hôm nay được đánh dấu xanh.</p>
+  <div class="dl" id="dl"></div>
+  <p class="note">Timeline, giờ nhận phòng và các hoạt động trên là phương án đề xuất, cần thống nhất với Villa và Ban tổ chức.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="quote"><b>QUAN TRỌNG NHẤT</b><p>Không tổ chức sự kiện chỉ để gặp mặt, ăn uống và giao lưu. Cần biến sự kiện thành <span class="warn">điểm khởi đầu</span> cho quá trình xây dựng cộng đồng CSF MASTERY, kết nối các Nhà giao dịch và phát triển những mối quan hệ hợp tác bền vững với Wikex.</p></div>
+</div></section>
+
+<footer>Wikex · Công ty CP Giao dịch Hàng hóa Wikex — Thành viên Kinh doanh MXV · Biên soạn: Nguyễn Tuấn Hưng<br>Tài liệu nội bộ Ban tổ chức</footer>
+
+<script>
+var PRE=[
+ ["01","Ban tổ chức & quản lý sự kiện",["Thành lập ban tổ chức, phân công nhân sự","Xác định mục tiêu và số lượng khách tham dự","Lập ngân sách tổng thể","Xây dựng timeline chương trình 2 ngày 1 đêm","Họp thống nhất kế hoạch tổ chức"]],
+ ["02","Truyền thông & mời khách hàng",["Thiết kế poster thư mời chính thức","Thiết kế poster thông tin sự kiện","Thiết kế ảnh giới thiệu địa điểm và tiện ích","Viết nội dung thư mời khách hàng","Tạo form đăng ký tham dự","Truyền thông trên các nhóm cộng đồng","Gọi điện, nhắn tin mời khách hàng","Xác nhận danh sách khách tham dự","Tạo nhóm Zalo riêng dành cho khách tham dự","Gửi thông báo lịch trình, địa chỉ và giờ tập trung"]],
+ ["03","Địa điểm & hậu cần",["Chốt Villa và hợp đồng thuê địa điểm","Kiểm tra số lượng phòng, giường ngủ","Phân chia phòng nghỉ cho khách","Chốt phương tiện di chuyển","Chốt thực đơn các bữa ăn","Chuẩn bị nước uống, đồ ăn nhẹ","Kiểm tra âm thanh, ánh sáng, sân khấu","Kiểm tra khu vực vui chơi, giải trí","Chuẩn bị phương án thời tiết xấu","Chuẩn bị túi sơ cứu và phương án khẩn cấp"]],
+ ["04","Nội dung chuyên môn",["Xây dựng nội dung chia sẻ về CSF MASTERY","Chuẩn bị nội dung định hướng phát triển thị trường HHPS Wikex","Mời và xác nhận diễn giả","Chuẩn bị slide thuyết trình","Chuẩn bị nội dung chia sẻ kinh nghiệm và quản trị rủi ro giao dịch","Xây dựng nội dung tọa đàm và hỏi đáp","Chuẩn bị tài liệu giới thiệu hợp tác","Kiểm duyệt nội dung, tránh cam kết lợi nhuận hoặc gây hiểu nhầm về rủi ro"]],
+ ["05","Kịch bản Gala Dinner",["Lựa chọn MC chương trình","Viết kịch bản MC chi tiết","Chuẩn bị bài phát biểu khai mạc","Chuẩn bị nội dung vinh danh và tri ân","Chuẩn bị minigame, giao lưu","Chuẩn bị quà tặng và giải thưởng","Lựa chọn nhạc nền chương trình","Tổng duyệt kịch bản Gala"]],
+ ["06","Thiết kế & Media",["Thiết kế backdrop sân khấu","Thiết kế standee chào mừng","Thiết kế banner check-in","Thiết kế bảng tên khách mời","Chuẩn bị quà lưu niệm","Chuẩn bị video trình chiếu tại sự kiện","Phân công nhân sự quay phim, chụp ảnh","Lên danh sách các khoảnh khắc cần ghi hình"]]
+];
+var POST=[["09","Truyền thông và chăm sóc khách hàng",["Gửi thư cảm ơn toàn bộ khách tham dự","Gửi album ảnh sự kiện cho khách hàng","Dựng video recap 60–90 giây","Dựng video tổng kết sự kiện 3–5 phút","Đăng bài truyền thông trên các nền tảng","Cắt video chia sẻ của diễn giả và khách mời đã đồng ý công bố","Thu thập feedback của khách hàng","Gọi điện chăm sóc và hỏi thăm khách tham dự","Phân loại khách hàng theo nhu cầu giao dịch, tìm hiểu hoặc hợp tác","Hẹn lịch trao đổi 1:1 với đối tác tiềm năng","Xây dựng kế hoạch đồng hành sau sự kiện"]]];
+var KPI=[["Khách mời","Tổng số khách được mời"],["Đăng ký","Tổng số khách đăng ký"],["Tham dự","Số khách tham dự thực tế"],["Tỷ lệ tham dự","Số tham dự / số đăng ký"],["Nhà giao dịch","Số khách có nhu cầu tìm hiểu, đồng hành"],["Phát triển thị trường","Số đối tác quan tâm hợp tác"],["Networking","Số cuộc hẹn sau sự kiện"],["Truyền thông","Số ảnh, video, bài viết"],["Tài chính","Tổng chi phí thực tế"],["Trải nghiệm","Mức độ hài lòng của khách hàng"],["Đánh giá nội bộ","Ưu điểm, hạn chế, bài học kinh nghiệm"]];
+var DL=[["03/12","Thành lập BTC, chốt ngân sách, địa điểm"],["04/12","Hoàn thiện poster, thư mời, form đăng ký"],["05/12","Mời khách, triển khai truyền thông"],["06/12","Chốt nội dung chia sẻ, diễn giả, MC"],["07/12","Chốt thiết kế, quà tặng, thực đơn"],["08/12","Chốt danh sách khách, phòng nghỉ, phương tiện"],["09/12","Tổng duyệt, kiểm tra toàn bộ công tác tổ chức"],["10/12","Tổ chức sự kiện ngày 1",1],["11/12","Tổ chức ngày 2, tổng kết",1],["12/12","Gửi thư cảm ơn, hình ảnh, chăm sóc khách"],["13 – 15/12","Video recap, kết nối đối tác"],["16/12","Họp tổng kết, quyết toán, đánh giá KPI"]];
+
+var KEY="csf-plan-v1", st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function build(list,el){
+  var h="";
+  list.forEach(function(g){
+    h+='<div class="grp" data-g="'+g[0]+'"><div class="grp-h"><div class="top"><h4><i>'+g[0]+'</i>'+esc(g[1])+'</h4><span class="c"></span></div><div class="bar"><span></span></div></div><ul>';
+    g[2].forEach(function(t,i){var id=g[0]+"-"+i;
+      h+='<li><label><input type="checkbox" data-id="'+id+'"'+(st[id]?" checked":"")+'><span>'+esc(t)+'</span></label></li>';});
+    h+='</ul></div>';
+  });
+  document.getElementById(el).innerHTML=h;
+}
+build(PRE,"pre");build(POST,"post");
+
+function refresh(){
+  document.querySelectorAll(".grp").forEach(function(g){
+    var b=g.querySelectorAll("input"),n=0;b.forEach(function(x){if(x.checked)n++});
+    g.querySelector(".c").textContent=n+"/"+b.length;
+    g.querySelector(".bar span").style.width=(b.length?n/b.length*100:0)+"%";
+    g.classList.toggle("done",n===b.length);
+  });
+  var all=document.querySelectorAll("#pre input"),d=0;all.forEach(function(x){if(x.checked)d++});
+  var p=Math.round(d/all.length*100);
+  document.getElementById("ring").style.setProperty("--p",p);
+  document.getElementById("ring-t").textContent=p+"%";
+  document.getElementById("ov-t").textContent=d+"/"+all.length+" việc hoàn thành";
+}
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset.id){st[t.dataset.id]=t.checked;save();refresh()}
+  if(t.dataset.k){st["k-"+t.dataset.k]=t.value;save()}
+});
+document.getElementById("reset").onclick=function(){
+  document.querySelectorAll(".grp input").forEach(function(x){x.checked=false;delete st[x.dataset.id]});
+  save();refresh();
+};
+refresh();
+
+document.getElementById("kpi").innerHTML=KPI.map(function(k,i){
+  return '<tr><td>'+esc(k[0])+'</td><td>'+esc(k[1])+'</td><td><input data-k="'+i+'" placeholder="Nhập kết quả" value="'+esc(st["k-"+i]||"")+'"></td></tr>';}).join("");
+
+(function(){
+  var now=new Date(),dd=now.getDate(),mm=now.getMonth()+1,yy=now.getFullYear();
+  document.getElementById("dl").innerHTML=DL.map(function(r){
+    var m=r[0].match(/^(\d+)\/12$/),cls="dd"+(r[2]?" ev":"");
+    if(yy===2026&&mm===12&&m){var day=+m[1];if(day===dd)cls+=" today";else if(day<dd)cls+=" past";}
+    return '<div class="'+cls+'"><div class="d">'+r[0]+'</div><p>'+esc(r[1])+'</p></div>';}).join("");
+})();
+
+(function(){
+  var target=new Date("2026-12-10T09:00:00+07:00").getTime();
+  function tick(){
+    var s=Math.max(0,Math.floor((target-Date.now())/1000));
+    document.getElementById("cd-d").textContent=Math.floor(s/86400);
+    document.getElementById("cd-h").textContent=Math.floor(s%86400/3600);
+    document.getElementById("cd-m").textContent=Math.floor(s%3600/60);
+    document.getElementById("cd-s").textContent=s%60;
+  }
+  tick();setInterval(tick,1000);
+})();
+
+var links=document.querySelectorAll("nav a");
+window.addEventListener("scroll",function(){
+  var y=window.scrollY+120,cur=null;
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s&&s.offsetTop<=y)cur=a});
+  links.forEach(function(a){a.classList.toggle("on",a===cur)});
+});
+</script>
+</body>
+</html>
